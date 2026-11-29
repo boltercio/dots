@@ -133,14 +133,6 @@ case $option in
 	echo -e "${yellow}[!]${gray} Opcion no valida, selecciona Y o N.${end}" ;;
 esac
 
-# deshabilitando configuracion automatica de red
-echo -e "${green}[+]${gray} Parando configuracion automatica de red.${end}"
-sudo systemctl stop systemd-networkd &>/dev/null
-sudo systemctl disable systemd-networkd &>/dev/null
-sudo systemctl mask systemd-networkd &>/dev/null
-sudo systemctl enable networking
-sudo systemctl start networking
-
 # Cambiando shell por defecto
 echo -e "${green}[+]${gray} Cambiando shell por defecto.${end}" 
 chsh -s $(which zsh)
