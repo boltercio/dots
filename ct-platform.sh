@@ -114,7 +114,7 @@ tar -zxf nvim-linux-arm64.tar.gz
 sudo mv nvim-linux-arm64 /opt/nvim
 sudo ln -s /opt/nvim/bin/nvim /usr/bin/nvim
 rm -rf nvim-linux-arm64.tar.gz
-if [ $(pwd) -ne $HOME ]; then
+if [ $(pwd) != $HOME ]; then
     cd $HOME
 fi
 
