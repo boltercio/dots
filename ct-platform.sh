@@ -81,13 +81,15 @@ sudo mv zsh-* /usr/share/zsh/plugins/
 sudo mv /usr/share/zsh-* /usr/share/zsh/plugins/
 
 # copiar directorios de configuracion
+if [ -d dots ]; then
+    cd dots
+fi
 echo -e "${green}[+]${gray} Copiando configuraciones.${end}"
 cp home/.zshrc-ct $HOME/.zshrc
 if [ ! -f $HOME/.config ]; then 
     mkdir -p $HOME/.config
 fi
 cp -r config/zsh $HOME/.config/
-cp -r config/nvim $HOME/.config/
 
 # Instalando fuentes
 echo -e "${green}[+]${gray} Instalando fuentes.${end}"
@@ -112,7 +114,11 @@ tar -zxf nvim-linux-arm64.tar.gz
 sudo mv nvim-linux-arm64 /opt/nvim
 sudo ln -s /opt/nvim/bin/nvim /usr/bin/nvim
 rm -rf nvim-linux-arm64.tar.gz
+if [ $(pwd) -ne $HOME ]; then
+    cd $HOME
+fi
 
+# Eliminando directorio descargado
 echo -e "${yellow}[!]${gray} Quieres eliminar el respositorio descargado?? ${turquoise}[Y/n]${end}"
 read option
 case $option in
