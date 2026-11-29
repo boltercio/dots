@@ -10,6 +10,6 @@ Instalacion en contedor
 
 ``` bash
 curl -LO https://raw.githubusercontent.com/boltercio/dots/refs/heads/main/ct-platform.sh
-chmod -x ct-platform.sh
+chmod +x ct-platform.sh
 ./ct-platform.sh
 ```
